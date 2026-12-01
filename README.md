@@ -1,3 +1,4 @@
+view my website- https://acasilda.github.io/casilda-weather-dashboard/
 # SkyCast – Real-Time Weather Dashboard
 
 A responsive weather dashboard built with HTML, CSS and asynchronous JavaScript. It fetches live weather information from the free Open-Meteo public REST API. No API key or backend is required.
