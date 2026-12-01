@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive real-time weather dashboard powered by the Open-Meteo API.">
+  <meta name="theme-color" content="#101a35">
+  <title>SkyCast | Weather Dashboard</title>
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark">✦</span>SkyCast</a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1>Know before<br><span>you go.</span></h1>
+      <p class="intro-copy">Real-time conditions and useful weather details for any city.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search weather by city">
+      <form id="search-form" class="search-form">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="city-input">Enter city name</label>
+        <input id="city-input" type="search" placeholder="Search a city (e.g. Chennai)" autocomplete="off" required>
+        <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="search-hint">Try a city anywhere in the world</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Loading weather for Chennai…</div>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">CURRENT CONDITIONS</p><h2 id="location-name">Chennai, India</h2><p id="local-time" class="muted"></p></div>
+        <span id="weather-tag" class="weather-tag">Clear sky</span>
+      </div>
+
+      <article class="hero-card">
+        <div class="hero-main">
+          <div class="weather-symbol" id="weather-icon" aria-hidden="true">☀️</div>
+          <div>
+            <p class="temperature"><span id="temperature">--</span><sup>°C</sup></p>
+            <p id="condition" class="condition">Current weather</p>
+            <p class="feels-like">Feels like <strong id="feels-like">--°</strong></p>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="high-low">
+          <div><span>Today's high</span><strong id="high">--°</strong></div>
+          <div><span>Today's low</span><strong id="low">--°</strong></div>
+        </div>
+      </article>
+
+      <div class="metrics-grid">
+        <article class="metric-card"><span class="metric-icon">💧</span><p>Humidity</p><strong id="humidity">--%</strong><small>Relative humidity</small></article>
+        <article class="metric-card"><span class="metric-icon">🌬️</span><p>Wind speed</p><strong id="wind">-- <small>km/h</small></strong><small id="wind-direction">Current wind</small></article>
+        <article class="metric-card"><span class="metric-icon">🌡️</span><p>Feels like</p><strong id="feels-metric">--°C</strong><small>Apparent temperature</small></article>
+        <article class="metric-card"><span class="metric-icon">☁️</span><p>Cloud cover</p><strong id="cloud">--%</strong><small>Sky coverage</small></article>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading forecast-heading"><div><p class="eyebrow">THE NEXT FEW DAYS</p><h2>5-day forecast</h2></div><span class="muted">Daily outlook</span></div>
+        <div id="forecast-list" class="forecast-list"></div>
+      </section>
+    </section>
+
+    <footer><span>Made with HTML, CSS &amp; JavaScript</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></footer>
+  </main>
+</body>
+</html>
